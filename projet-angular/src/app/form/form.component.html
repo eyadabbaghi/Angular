@@ -1,0 +1,13 @@
+<h2>Formulaire</h2>
+<form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()"> 
+  <div class="form-group">
+    <label for="nom">Nom :</label>
+    <input id="nom" type="text" formControlName="nom" class="form-control"> 
+  </div>
+
+  <div *ngIf="suggestionForm.get('nom')?.invalid && suggestionForm.get('nom')?.touched" class="error-message">
+    Le nom est requis.
+  </div>
+
+  <button type="submit" [disabled]="suggestionForm.invalid" class="btn btn-primary mt-3">Soumettre</button>
+</form>
